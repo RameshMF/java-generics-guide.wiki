@@ -168,3 +168,89 @@ One more example for Generic interface is Comparable interface.
 public interface Comparable<T> {
     public int compareTo(T o);
 }
+
+### Type Parameter Naming Conventions
+By convention, type parameter names are single, uppercase letters. The type parameters naming conventions are important to learn generics thoroughly.
+
+The most commonly used type parameter names are:
+
+* E - Element (used extensively by the Java Collections Framework)
+* K - Key
+* N - Number
+* T - Type
+* V - Value
+* S,U,V etc. - 2nd, 3rd, 4th types
+
+### Invoking and Instantiating a Generic Type
+Example to invoke and instantiate a Generic Type
+```java
+Box<String> type = new Box<>();
+type.set("String");
+		
+Box<Integer> type1 = new Box<>();
+type1.set(100);
+```
+Place <Integer> or <String> between the class name and the parenthesis.
+
+### The Diamond
+In Java SE 7 and later, you can replace the type arguments required to invoke the constructor of a generic class with an empty set of type arguments _(<>)_ as long as the compiler can determine, or infer, the type arguments from the context. This pair of angle brackets, <>, is informally called the diamond.
+
+For example, you can create an instance of Box<Integer> with the following statement:
+```java
+Box<Integer> integerBox = new Box<>();
+```
+
+### Multiple Type Parameters
+Generic class can have multiple type parameters. 
+
+Example: The generic **OrderedPair** class, which implements the generic _Pair_ interface:
+
+```java
+public interface Pair<K, V> {
+    public K getKey();
+    public V getValue();
+}
+```
+```java
+public class OrderedPair<K, V> implements Pair<K, V> {
+
+    private K key;
+    private V value;
+
+    public OrderedPair(K key, V value) {
+	this.key = key;
+	this.value = value;
+    }
+
+    public K getKey()	{ return key; }
+    public V getValue() { return value; }
+}
+```
+The following statements create two instantiations of the OrderedPair class:
+```java
+Pair<String, Integer> p1 = new OrderedPair<String, Integer>("Even", 8);
+Pair<String, String>  p2 = new OrderedPair<String, String>("hello", "world");
+```
+The code, _new OrderedPair<String, Integer>_, instantiates _K_ as a String and _V_ as an Integer. Therefore, the parameter types of OrderedPair's constructor are String and Integer, respectively. Due to autoboxing, it is valid to pass a String and an int to the class.
+
+As mentioned in The Diamond, because a Java compiler can infer the K and V types from the declaration OrderedPair<String, Integer>, these statements can be shortened using diamond notation:
+```java
+OrderedPair<String, Integer> p1 = new OrderedPair<>("Even", 8);
+OrderedPair<String, String>  p2 = new OrderedPair<>("hello", "world");
+```
+To create a generic interface, follow the same conventions as for creating a generic class.
+
+### Real world Example for Multiple Type Parameters
+HashMap class is good example for Multiple Type Parameters.
+```java
+public class HashMap<K,V> extends AbstractMap<K,V>
+    implements Map<K,V>, Cloneable, Serializable {
+...
+}
+```
+The interface type Map interface is good example for Multiple Type Parameters.
+```java
+public interface Map<K,V> {
+...
+}
+```
