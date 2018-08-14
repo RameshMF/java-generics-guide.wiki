@@ -168,7 +168,7 @@ One more example for Generic interface is Comparable interface.
 public interface Comparable<T> {
     public int compareTo(T o);
 }
-
+```
 ### Type Parameter Naming Conventions
 By convention, type parameter names are single, uppercase letters. The type parameters naming conventions are important to learn generics thoroughly.
 
