@@ -40,7 +40,7 @@ Pair<Integer, String> p1 = new Pair<>(1, "apple");
 Pair<Integer, String> p2 = new Pair<>(2, "pear");
 boolean same = Util.compare(p1, p2);
 ```
-Convert Array to ArrayList Generic Method
+### Convert Array to ArrayList Generic Method
 ```java
 public static <T> List<T> fromArrayToList(T[] a) {
       return Arrays.stream(a).collect(Collectors.toList());
