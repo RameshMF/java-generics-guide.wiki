@@ -48,15 +48,15 @@ ArrayList Collection
 LinkedList Collection
 HashSet Collection
 ```
-## 2. Wildcard Arguments With An Upper Bound
+## 2. Upper Bounded Wildcards
 To specify an upper bound for wildcards, use this syntax,
 ```java
 GenericType<? extends SuperClass>
 ```
 This specifies that a wildcard argument can contain ‘SuperClass’ type or it’s sub classes. Remember that _extends_ clause is an inclusive bound. i.e ‘SuperClass’ also lies in the bound.
 
-### Wildcard Arguments With An Upper Bound Example
-In the above example, if you want the processElements() method to work with only numbers, then you can specify an upper bound for wildcard argument.
+### Upper Bounded Wildcards Example
+In the above example, if you want the _processElements()_ method to work with only numbers, then you can specify an upper bound for wildcard argument.
 ```java
 import java.util.ArrayList;
 import java.util.List;
