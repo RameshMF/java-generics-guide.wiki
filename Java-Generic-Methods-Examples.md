@@ -1,4 +1,11 @@
-
+## The Syntax for Defining Generic Method
+```java
+<type-Parameters> return_type method_name(parameter list)
+{
+  // ..
+}
+```
+The syntax for a generic method includes a list of type parameters, inside angle brackets, which appears before the method's return type. For static generic methods, the type parameter section must appear before the method's return type.
 ## Java Generic Methods Examples
 ### Generic Methods Example to Convert Array to ArrayList
 In this example. we have used java 8 features so jdk 8 or later is required to compile and execute this program.
