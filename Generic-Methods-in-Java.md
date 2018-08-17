@@ -1,7 +1,15 @@
 Generic methods are methods that introduce their own type parameters. This is similar to declaring a generic type, but the type parameter's scope is limited to the method where it is declared. Static and non-static generic methods are allowed, as well as generic class constructors.
 
+## The Syntax for Defining Generic Method
+```java
+<type-Parameters> return_type method_name(parameter list)
+{
+  // ..
+}
+```
 The syntax for a generic method includes a list of type parameters, inside angle brackets, which appears before the method's return type. For static generic methods, the type parameter section must appear before the method's return type.
 
+## Generic Methods Examples
 The _Util_ class includes a generic method, compare, which compares two Pair objects:
 ```java
 public class Util {
