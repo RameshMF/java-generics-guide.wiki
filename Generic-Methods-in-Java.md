@@ -62,3 +62,37 @@ Test above method,
 	list.forEach(s -> System.out.println(s));
 }
 ```
+### Generic Method to Search an Element in an Array
+```java
+    /**
+     * if array elements are sorted then use java.util.Arrays.sort for better
+     * performance
+     * 
+     * 
+     * @param array
+     * @param elm
+     * @return will return -1 if elem not found else will return indx of elem
+     * 
+     */
+    public static final <T> int search(T[] array, T v) {
+        T e = null;
+        for (int i = 0; i < array.length; i++) {
+            e = array[i];
+            if (e == v || v != null && v.equals(e)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+```
+### Generic Method to Check an Element Contains in an Array
+```java
+public static final <T> boolean contains(final T[] array, final T v) {
+        for (final T e : array)
+            if (e == v || v != null && v.equals(e))
+                return true;
+
+        return false;
+}
+```
