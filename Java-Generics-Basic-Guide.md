@@ -254,3 +254,20 @@ public interface Map<K,V> {
 ...
 }
 ```
+## Raw Types
+A raw type is the name of a generic class or interface without any type arguments. For example, given the generic Box class:
+```java
+public class Box<T> {
+    public void set(T t) { /* ... */ }
+    // ...
+}
+```
+To create a parameterized type of _Box<T>_ , you supply an actual type argument for the formal type parameter T:
+```java
+Box<Integer> intBox = new Box<>();
+```
+If the actual type argument is omitted, you create a raw type of Box<T>:
+```java
+Box rawBox = new Box();
+```
+Therefore, _Box_ is the raw type of the generic type Box<T>. However, a non-generic class or interface type is not a raw type.
