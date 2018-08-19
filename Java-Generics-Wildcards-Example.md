@@ -8,7 +8,7 @@ The arguments which are declared like this can hold any type of objects. For exa
 
 ## Java Generics simple Wildcards Example
 
-```
+```java
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
