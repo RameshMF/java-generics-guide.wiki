@@ -1,4 +1,4 @@
-A generic class can have multiple type parameters. In this article, we will learn how to create generics multiple type parameters with examples.
+A generic class can have multiple type parameters. In this article, we will learn how to create a generic class and interface with multiple type parameters examples.
 ## Java Generics Multiple Type Parameters Example
 Let's create a _OrderedPair_ class which is a generic multiple type parameters class. The generic _OrderedPair_ class, which implements the generic _Pair_ interface:
 
