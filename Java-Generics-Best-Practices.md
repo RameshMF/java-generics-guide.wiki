@@ -1,8 +1,6 @@
-In this article, we will learn what are Java Generics best practices we should follow, I referred these best practices from Effective Java book. Thanks to Joshua Bloch (Author of Effective Java) providing such great best practices and tips to enhance our knowledge.
+In this article, we will discuss what are Java generics best practices we should follow, I referred these best practices from Effective Java book. Thanks to Joshua Bloch (Author of Effective Java) providing such great best practices and tips to enhance our knowledge.
 
-In this guide, I would like to explain Java Exception Handling Best Practices. We can follow these best practices in the day to day project work. This post belongs to Java Best Practices Series category.
-Trust me exception handling in Java isn’t an easy topic. Beginners find it hard to understand and even experienced developers can spend hours discussing how and which Java exceptions should be thrown or handled.
-As we know that from Java 5, generics have been a part of the language. Before generics, you had to cast every object you read from a collection. If someone accidentally inserted an object of the wrong type, casts could fail at runtime. With generics, you tell the compiler what types of objects are permitted in each collection. The compiler inserts cast for you automatically and tells you at compile time if you try to insert an object of the wrong type. This results in programs that are both safer and clearer, but these benefits, which are not limited to collections, come at a price. This chapter tells you how to maximize the benefits and minimize the complications.
+As we know that from Java 5, generics have been a part of the language. Before generics, you had to cast every object you read from a collection. If someone accidentally inserted an object of the wrong type, casts could fail at runtime. With generics, you tell the compiler what types of objects are permitted in each collection. The compiler inserts cast for you automatically and tell you at compile time if you try to insert an object of the wrong type. This results in programs that are both safer and clearer, but these benefits, which are not limited to collections, come at a price. This chapter tells you how to maximize the benefits and minimize the complications.
 
 If you are new to Generics then read our recommended Java Generics Guide.
 ## Java Generics Best Practices
@@ -23,7 +21,7 @@ Each generic type defines a set of parameterized types `List<String>`
 
 Raw type is the generic type definition without type parameters - `List`
 
-Raw types behave as if all of the generic type information were erased from the type declaration. They exist primarily for compatibility with pre-generics code.
+Using raw types can lead to exceptions at runtime, so don’t use them. They are provided only for compatibility and interoperability with legacy code that predates the introduction of generics. As a quick review, Set<Object> is a parameterized type representing a set that can contain objects of any type, Set<?> is a wildcard type representing a set that can contain only objects of some unknown type, and Set is a raw type, which opts out of the generic type system. The first two are safe, and the last is not.
 
 This program demonstrates why not to use raw types and what is a problem by using raw type. Please refer to the comments are self-descriptive. 
 
@@ -437,23 +435,44 @@ There's a special kind of parameterized type called a BOUNDED WILDCARD TYPE.
 Bounded wildcards examples:
 ```java
  // pushAll with wildcard type - good!
-    // this is typesafe!
-    public void pushAll2(Iterable<? extends E> src) {
-        for(E e : src)
+ // this is typesafe!
+ public void pushAll2(Iterable<? extends E> src) {
+        for(E e : src){
             push(e);
-    }
+        }
+ }
 
  public void popAll2(Collection<? super E> destination) {
-        while(!isEmpty())
+        while(!isEmpty()){
             destination.add(pop());
-    }
+        }
+ }
 
  public static <E> Set<E> union2(Set<? extends E> s1, Set<? extends E> s2) {
         Set<E> result = new HashSet<E>();
         result.addAll(s1);
         result.addAll(s2);
         return result;
-    }
+ }
+```
+Using wildcard types in your APIs, while tricky, makes the APIs far more flexible. If you write a library that will be widely used, the proper use of wildcard types should be considered mandatory. Remember the basic rule: producer-extends, consumer-super (PECS). Also remember that all comparables and comparators are consumers.
 
-In summary, using wildcard types in your APIs, while tricky, makes the APIs far more flexible. If you write a library that will be widely used, the proper use of wildcard types should be considered mandatory. Remember the basic rule: producer-extends, consumer-super (PECS). Also remember that all comparables and comparators are consumers.
+## Combine generics and varargs judiciously
+varargs and generics do not interact well because the varargs facility is a leaky abstraction built atop arrays, and arrays have different type rules from generics. Though generic varargs parameters are not typesafe, they are legal. If you choose to write a method with a generic (or parameterized) varargs parameter, first ensure that the method is typesafe, and then annotate it with @SafeVarargs so it is not unpleasant to use.
+
+```java
+// Safe method with a generic varargs parameter
+@SafeVarargs
+static <T> List<T> flatten(List<? extends T>... lists) {
+     List<T> result = new ArrayList<>();
+     for (List<? extends T> list : lists) 
+          result.addAll(list);
+     return result;
+}
+```
+
+The rule for deciding when to use the SafeVarargs annotation is simple: Use @SafeVarargs on every method with a varargs parameter of a generic or parameterized type, so its users won’t be burdened by needless and confusing compiler warnings. This implies that you should never write unsafe varargs methods like dangerous or toArray.
+
+## Consider typesafe heterogeneous containers
+The normal use of generics, exemplified by the collections APIs, restricts you to a fixed number of type parameters per container. You can get around this restriction by placing the type parameter on the key rather than the container. You can use Class objects as keys for such typesafe heterogeneous containers. A Class object used in this fashion is called a type token. You can also use a custom key type. For example, you could have a DatabaseRow type representing a database row (the container), and a generic type Column<T> as its key.
 
